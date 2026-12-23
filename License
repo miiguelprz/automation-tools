@@ -1,0 +1,29 @@
+### 2. Archivo `truth_table.py`
+Pulsa **Add file > Create new file**, pon `truth_table.py` como nombre, pega este código y dale a **Commit changes**:
+
+```python
+import itertools
+
+def generate_truth_table(gate="AND"):
+    gates = {
+        "AND": lambda a, b: int(a and b),
+        "OR": lambda a, b: int(a or b),
+        "XOR": lambda a, b: int(a ^ b),
+        "NAND": lambda a, b: int(not (a and b)),
+        "NOR": lambda a, b: int(not (a or b)),
+    }
+    
+    gate = gate.upper()
+    if gate not in gates:
+        print(f"Unsupported gate. Choose from: {', '.join(gates.keys())}")
+        return
+
+    print(f"\nTruth Table for {gate}:")
+    print("A | B | OUT")
+    print("-" * 11)
+    for a, b in itertools.product([0, 1], repeat=2):
+        print(f"{a} | {b} |  {gates[gate](a, b)}")
+
+if __name__ == "__main__":
+    selected = input("Enter logic gate (AND, OR, XOR, NAND, NOR): ")
+    generate_truth_table(selected)
